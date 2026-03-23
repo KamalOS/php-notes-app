@@ -1,0 +1,12 @@
+# This does not work with php webserver (php -S localhost)
+# Only works with Apache webserver
+# Write "Test." and must show Internal Server Error message
+
+<IfModule mod_rewrite.c>
+    RewriteEngine On
+
+    RewriteCond %{REQUEST_FILENAME} !-d
+    RewriteCond %{REQUEST_FILENAME} !-f
+
+    RewriteRule ^ index.php [L]
+</IfModule>
